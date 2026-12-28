@@ -45,3 +45,36 @@ drawWater();
 calendar("beauty","Pele Renovada 2027 (rosa: noite de retinal)","skinCal",skin);
 calendar("homefamily","Limpeza familiar 2027 (rosa: tarefas extra)","cleanCal",clean);
 })();
+(()=>{
+const num=v=>parseFloat(String(v).replace(",","."))||0;
+const fmt=n=>n.toLocaleString("pt-PT",{maximumFractionDigits:1});
+
+// Peso
+const w=()=>{state.weight||(state.weight={start:"",goal:"",log:{}});state.weight.log||(state.weight.log={});return state.weight};
+const panel=document.createElement("article");panel.className="panel";
+document.querySelector("#page-daily .page-heading").after(panel);
+function drawWeight(){const s=w(),dates=Object.keys(s.log).sort(),vals=dates.map(d=>s.log[d]),cur=vals.at(-1);
+let info="Escreve o peso inicial, a meta e vai registando.";
+if(s.start&&cur){const lost=s.start-cur;info=`Atual: <b>${fmt(cur)} kg</b> · ${lost>=0?"Perdidos":"A mais"}: <b>${fmt(Math.abs(lost))} kg</b>`;if(s.goal)info+=cur<=s.goal?" · Meta alcançada 💜":` · Faltam: <b>${fmt(cur-s.goal)} kg</b>`}
+let chart="";const pts=s.start?[+s.start,...vals]:vals;
+if(pts.length>1){const all=s.goal?[...pts,+s.goal]:pts,lo=Math.min(...all)-1,hi=Math.max(...all)+1,y=v=>110-(v-lo)/(hi-lo)*100;
+chart=`<svg viewBox="0 0 300 120" width="100%" role="img" aria-label="Evolução do peso">${s.goal?`<line x1="5" x2="295" y1="${y(s.goal)}" y2="${y(s.goal)}" stroke="#6a9b6a" stroke-dasharray="5"/>`:""}<polyline fill="none" stroke="#563477" stroke-width="3" points="${pts.map((v,i)=>`${5+i*290/(pts.length-1)},${y(v)}`).join(" ")}"/></svg>`}
+panel.innerHTML=`<h2>⚖️ A minha perda de peso</h2><div class="form-grid"><label>Peso inicial (kg)<input inputmode="decimal" id="wStart" value="${s.start||""}"></label><label>Peso meta (kg)<input inputmode="decimal" id="wGoal" value="${s.goal||""}"></label><label>Data<input type="date" id="wDate" value="${today()}"></label><label>Peso (kg)<input inputmode="decimal" id="wKg"></label></div><button class="primary-btn" id="wAdd">Guardar</button><p>${info}</p>${chart}${dates.reverse().map(d=>`<div class="item-card"><span>${d.split("-").reverse().join("/")} · ${fmt(s.log[d])} kg</span><button data-wdel="${d}">Apagar</button></div>`).join("")}`;
+panel.querySelector("#wAdd").onclick=()=>{const q=i=>panel.querySelector(i).value;s.start=num(q("#wStart"))||"";s.goal=num(q("#wGoal"))||"";if(num(q("#wKg")))s.log[q("#wDate")||today()]=num(q("#wKg"));save();drawWeight();toast("Peso guardado")};
+panel.querySelectorAll("[data-wdel]").forEach(b=>b.onclick=()=>{delete s.log[b.dataset.wdel];save();drawWeight()})}
+
+// Livros: páginas, horas e resumo
+document.getElementById("bookReview").parentElement.insertAdjacentHTML("beforebegin",'<label>Número de páginas<input type="number" min="0" id="bookPages"></label><label>Horas de leitura<input inputmode="decimal" id="bookHours"></label>');
+const add=document.getElementById("addBook"),orig=add.onclick;
+add.onclick=e=>{const p=num(bookPages.value),h=num(bookHours.value),n=state.books.length;orig.call(add,e);if(state.books.length>n){Object.assign(state.books[0],{pages:p,hours:h});bookPages.value="";bookHours.value="";save();renderBooks()}};
+const sum=document.createElement("article");sum.className="panel";document.getElementById("bookList").before(sum);
+const base=renderBooks;
+renderBooks=function(){base();
+const read=state.books.filter(b=>b.status==="Lido"&&(!b.end||b.end.startsWith("2027")));
+const total=k=>fmt(state.books.filter(b=>read.includes(b)||(k==="hours"&&b.status==="A ler")).reduce((a,b)=>a+(b[k]||0),0));
+sum.innerHTML=`<h2>O meu ano de leitura 2027</h2><p><b>${read.length}</b> livros lidos · <b>${total("pages")}</b> páginas · <b>${total("hours")}</b> horas</p>`;
+bookList.querySelectorAll("[data-del-book]").forEach(btn=>{const b=state.books.find(x=>x.id===btn.dataset.delBook),card=btn.closest(".item-card");
+card.querySelector(".meta").insertAdjacentHTML("beforeend",`<label>Páginas<input data-k="pages" inputmode="numeric" value="${b.pages||""}"></label><label>Horas lidas<input data-k="hours" inputmode="decimal" value="${b.hours||""}"></label>`);
+card.querySelectorAll("[data-k]").forEach(i=>i.onchange=()=>{b[i.dataset.k]=num(i.value);save();renderBooks()})})};
+drawWeight();renderBooks();
+})();
