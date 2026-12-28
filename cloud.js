@@ -19,7 +19,7 @@
     if(data?.data){
       // Cloud copy becomes the current copy after login; local data is kept as a backup export.
       applyingCloud=true;
-      try { const merged={...window.defaultState,...data.data}; localStorage.setItem('carina2027_v1',JSON.stringify(merged)); location.reload(); }
+      try { const merged={...window.defaultState,...data.data}; const stable=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(n=>[n,x[n]])):x); const local=JSON.parse(localStorage.getItem('carina2027_v1')||'{}'); if(stable(local)!==stable(merged)){ localStorage.setItem('carina2027_v1',JSON.stringify(merged)); location.reload(); } }
       finally { applyingCloud=false; }
     } else {
       await pushCloud();
