@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#563477">
+  <meta name="description" content="CARINA 2027 — My Year, My Journey">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>CARINA 2027</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div><strong>CARINA 2027</strong><small>MY YEAR · MY JOURNEY</small></div>
+      </div>
+      <nav id="nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-page="home">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-page="daily">♡ <span>O meu dia</span></button>
+        <button class="nav-item" data-page="habits">✧ <span>Hábitos & XP</span></button>
+        <button class="nav-item" data-page="weekly">▦ <span>52 semanas</span></button>
+        <button class="nav-item" data-page="memories">▧ <span>Memórias</span></button>
+        <button class="nav-item" data-page="reading">▤ <span>Leitura</span></button>
+        <button class="nav-item" data-page="beauty">❀ <span>Beauty Reset</span></button>
+        <button class="nav-item" data-page="homefamily">⌂ <span>Casa & Família</span></button>
+        <button class="nav-item" data-page="adventures">⌖ <span>Aventuras</span></button>
+        <button class="nav-item" data-page="career">✎ <span>Carreira & Aprendizagem</span></button>
+        <button class="nav-item" data-page="gratitude">☼ <span>Gratidão</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy"><span>🔒</span><div><b>Espaço pessoal</b><small>Os teus registos são teus.</small></div></div>
+        <button class="text-button" id="settingsBtn">⚙ Definições & dados</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-brand" id="menuBtn" aria-label="Abrir menu">☰</button>
+        <div class="top-date" id="todayLabel"></div>
+        <div class="top-actions"><span class="xp-pill">✦ <b id="xpTop">0</b> XP</span><span class="avatar">C</span></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">O TEU ANO, AO TEU RITMO</p>
+            <h1>Olá, Carina <span>✿</span></h1>
+            <p class="hero-sub">Um dia de cada vez. Uma aventura de cada vez.</p>
+            <div class="quote">“Progress, not perfection. Memories over checklists.”</div>
+          </div>
+          <div class="year-stamp"><span>MY YEAR</span><strong>2027</strong><i>✦ ✧ ✦</i></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card lilac"><span>✦</span><small>XP acumulado</small><strong id="xpCard">0</strong><em>continua a crescer</em></article>
+          <article class="stat-card sage"><span>♡</span><small>Hábitos hoje</small><strong id="habitsDone">0/5</strong><em>pequenas vitórias</em></article>
+          <article class="stat-card peach"><span>▧</span><small>Memórias guardadas</small><strong id="memoryCount">0</strong><em>momentos teus</em></article>
+          <article class="stat-card blue"><span>▤</span><small>Livros terminados</small><strong id="booksDone">0</strong><em>viagens entre páginas</em></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-head"><div><p class="eyebrow">CHECK-IN</p><h2>Os teus hábitos de hoje</h2></div><button class="round-link" data-go="habits">Ver todos ↗</button></div>
+            <div id="homeHabits" class="habit-list"></div>
+          </article>
+          <article class="panel today-panel">
+            <div class="panel-head"><div><p class="eyebrow">UM MOMENTO PARA TI</p><h2>Como estás hoje?</h2></div><span class="sparkle">✧</span></div>
+            <div class="mood-row" id="moodButtons">
+              <button data-mood="😊" aria-label="Bem">😊</button><button data-mood="🥰" aria-label="Feliz">🥰</button><button data-mood="😌" aria-label="Tranquila">😌</button><button data-mood="😐" aria-label="Assim assim">😐</button><button data-mood="😴" aria-label="Cansada">😴</button>
+            </div>
+            <label for="quickNote">Uma pequena nota do dia</label>
+            <textarea id="quickNote" rows="3" placeholder="O que gostavas de guardar de hoje?"></textarea>
+            <button class="primary-btn" id="saveQuickNote">Guardar no meu dia</button>
+          </article>
+        </div>
+        <article class="panel focus-panel">
+          <div><p class="eyebrow">A TUA INTENÇÃO</p><h2>Este ano escolho…</h2><p>ADVENTURE · GROWTH · JOY · ME TIME</p></div>
+          <div class="focus-flower">✿</div>
+        </article>
+      </section>
+
+      <section class="page" id="page-daily">
+        <div class="page-heading"><p class="eyebrow">UM DIA DE CADA VEZ</p><h1>O meu dia <span>♡</span></h1><p>Regista o que importa, sem pressão para fazer tudo.</p></div>
+        <article class="panel form-panel">
+          <div class="form-grid">
+            <label>Data<input type="date" id="dailyDate"></label>
+            <label>Como me sinto?<select id="dailyMood"><option>😊 Bem</option><option>🥰 Feliz</option><option>😌 Tranquila</option><option>😐 Assim assim</option><option>😴 Cansada</option><option>🌧️ Dia difícil</option></select></label>
+            <label>Horas de sono<input type="number" min="0" max="24" step=".5" id="sleepHours" placeholder="7.5"></label>
+            <label>Água (copos)<input type="number" min="0" max="30" id="waterGlasses" placeholder="6"></label>
+            <label class="wide">Movimento / exercício<textarea id="movementNote" rows="2" placeholder="Caminhada, treino, passos..."></textarea></label>
+            <label class="wide">Alimentação e autocuidado<textarea id="careNote" rows="2" placeholder="Como cuidei de mim hoje?"></textarea></label>
+            <label class="wide">A minha pequena vitória<textarea id="winNote" rows="2" placeholder="Mesmo que pareça pequena, conta!"></textarea></label>
+            <label class="wide">Notas do dia<textarea id="dailyNotes" rows="3" placeholder="O que quero recordar?"></textarea></label>
+          </div>
+          <button class="primary-btn" id="saveDaily">Guardar o dia</button><p class="save-hint" id="dailySaved"></p>
+        </article>
+      </section>
+
+      <section class="page" id="page-habits">
+        <div class="page-heading"><p class="eyebrow">CONSISTÊNCIA, NÃO PERFEIÇÃO</p><h1>Hábitos & XP <span>✧</span></h1><p>Assinala as tuas pequenas vitórias. Não há penalizações por descansar.</p></div>
+        <article class="panel">
+          <div class="panel-head"><h2>Hábitos de hoje</h2><span class="date-chip" id="habitDate"></span></div>
+          <div id="habitPageList" class="habit-list"></div>
+          <div class="xp-note">✦ Cada hábito concluído vale <b>10 XP</b>. Os pontos são motivação, não uma medida do teu valor.</div>
+        </article>
+        <article class="panel"><div class="panel-head"><h2>Os teus níveis</h2><span class="xp-pill">✦ <b id="xpLevel">0</b> XP</span></div><div id="levelList" class="level-list"></div></article>
+      </section>
+
+      <section class="page" id="page-weekly">
+        <div class="page-heading"><p class="eyebrow">52 SEMANAS DE POSSIBILIDADES</p><h1>A minha semana <span>▦</span></h1><p>Escolhe uma semana e define o que é importante para ti.</p></div>
+        <article class="panel">
+          <div class="form-grid">
+            <label>Semana<select id="weekNumber"></select></label>
+            <label>Foco da semana<input id="weekFocus" placeholder="Ex.: cuidar de mim"></label>
+            <label class="wide">As minhas 3 prioridades<textarea id="weekGoals" rows="3" placeholder="1.&#10;2.&#10;3."></textarea></label>
+            <label class="wide">O que correu bem?<textarea id="weekWin" rows="2"></textarea></label>
+            <label class="wide">O que aprendi / quero ajustar?<textarea id="weekReflect" rows="2"></textarea></label>
+            <label>Recompensa merecida<input id="weekReward" placeholder="Um presente para mim"></label>
+          </div>
+          <button class="primary-btn" id="saveWeek">Guardar semana</button><p class="save-hint" id="weekSaved"></p>
+        </article>
+      </section>
+
+      <section class="page" id="page-memories">
+        <div class="page-heading"><p class="eyebrow">MOMENTOS QUE FICAM</p><h1>As minhas memórias <span>▧</span></h1><p>Guarda fotografias, pequenos acontecimentos e histórias.</p></div>
+        <article class="panel">
+          <div class="form-grid">
+            <label>Data<input type="date" id="memoryDate"></label>
+            <label>Título<input id="memoryTitle" placeholder="Um dia especial..."></label>
+            <label class="wide">A memória<textarea id="memoryText" rows="3" placeholder="O que aconteceu? Porque quero recordar?"></textarea></label>
+            <label class="wide">Fotografia<input type="file" id="memoryPhoto" accept="image/*"></label>
+          </div>
+          <button class="primary-btn" id="addMemory">Guardar memória</button><p class="save-hint" id="memorySaved"></p>
+        </article>
+        <div id="memoryGallery" class="memory-grid"></div>
+      </section>
+
+      <section class="page" id="page-reading">
+        <div class="page-heading"><p class="eyebrow">UMA HISTÓRIA DE CADA VEZ</p><h1>Reading Journey <span>▤</span></h1><p>O teu ano literário, ao estilo Carina Reading Wrapped.</p></div>
+        <article class="panel">
+          <div class="form-grid">
+            <label>Título<input id="bookTitle" placeholder="Nome do livro"></label>
+            <label>Autor<input id="bookAuthor" placeholder="Autor"></label>
+            <label>Comecei em<input type="date" id="bookStart"></label>
+            <label>Terminei em<input type="date" id="bookEnd"></label>
+            <label>Estado<select id="bookStatus"><option>A ler</option><option>Quero ler</option><option>Lido</option></select></label>
+            <label>Classificação<select id="bookRating"><option value="">Ainda sem classificação</option><option>⭐</option><option>⭐⭐</option><option>⭐⭐⭐</option><option>⭐⭐⭐⭐</option><option>⭐⭐⭐⭐⭐</option></select></label>
+            <label class="wide">A minha opinião<textarea id="bookReview" rows="2" placeholder="O que achei?"></textarea></label>
+          </div>
+          <button class="primary-btn" id="addBook">Adicionar livro</button>
+        </article>
+        <div id="bookList" class="stack-list"></div>
+      </section>
+
+      <section class="page" id="page-beauty">
+        <div class="page-heading"><p class="eyebrow">UM MOMENTO PARA CUIDAR DE TI</p><h1>Beauty Reset <span>❀</span></h1><p>Rotinas, produtos e evolução — sem pressas.</p></div>
+        <article class="panel">
+          <h2>Rotina de skincare</h2>
+          <div class="check-columns">
+            <div><h3>☀️ Manhã</h3><label class="checkline"><input type="checkbox" data-beauty="Limpeza manhã"> Limpeza</label><label class="checkline"><input type="checkbox" data-beauty="Hidratação manhã"> Hidratação</label><label class="checkline"><input type="checkbox" data-beauty="Proteção solar"> Proteção solar</label></div>
+            <div><h3>🌙 Noite</h3><label class="checkline"><input type="checkbox" data-beauty="Limpeza noite"> Limpeza</label><label class="checkline"><input type="checkbox" data-beauty="Tratamento noite"> Tratamento</label><label class="checkline"><input type="checkbox" data-beauty="Creme noite"> Creme</label></div>
+          </div>
+          <p class="save-hint">Os cuidados são guardados por data.</p>
+        </article>
+        <article class="panel">
+          <h2>O meu inventário de produtos</h2>
+          <div class="form-grid"><label>Produto<input id="beautyProduct" placeholder="Nome do produto"></label><label>Categoria<select id="beautyCategory"><option>Skincare</option><option>Cabelo</option><option>Corpo</option><option>Outro</option></select></label><label class="wide">Notas<textarea id="beautyProductNote" rows="2" placeholder="Quando comecei, como uso, opinião..."></textarea></label></div>
+          <button class="primary-btn" id="addBeauty">Adicionar produto</button><div id="beautyList" class="stack-list"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-homefamily">
+        <div class="page-heading"><p class="eyebrow">A NOSSA CASA, O NOSSO NINHO</p><h1>Casa & Família <span>⌂</span></h1><p>Organização realista para a casa e tempo de qualidade em família.</p></div>
+        <article class="panel"><h2>Plano da casa</h2><div class="room-list">
+          <div><b>Sótão</b><span>Quarto do casal · Walk-in closet</span></div><div><b>1.º piso</b><span>Quarto Anthony · Quarto Gabriel · Quarto de visitas · Casa de banho</span></div><div><b>Rés-do-chão</b><span>Entrada · Sala · Cozinha · Toilette · Varanda</span></div>
+        </div><p class="save-hint">Os quartos dos miúdos ficam sob responsabilidade de cada um.</p></article>
+        <article class="panel"><h2>Lista de tarefas da casa</h2><div class="form-grid"><label>Tarefa<input id="choreText" placeholder="Ex.: limpar frigorífico"></label><label>Área<input id="choreArea" placeholder="Ex.: cozinha"></label><label>Responsável<input id="choreWho" placeholder="Ex.: Carina / Nuno / Gabriel"></label></div><button class="primary-btn" id="addChore">Adicionar tarefa</button><div id="choreList" class="stack-list"></div></article>
+        <article class="panel"><h2>Tempo em família</h2><label>Ideia para fazermos juntos<textarea id="familyIdea" rows="2" placeholder="Um passeio, um jantar especial, uma noite de jogos..."></textarea></label><button class="primary-btn" id="saveFamily">Guardar ideia</button><div id="familyList" class="stack-list"></div></article>
+      </section>
+
+      <section class="page" id="page-adventures">
+        <div class="page-heading"><p class="eyebrow">DIZER SIM AO NOVO</p><h1>Adventure Bucket List <span>⌖</span></h1><p>27 experiências para tornar 2027 memorável.</p></div>
+        <article class="panel"><div class="panel-head"><h2>As minhas aventuras</h2><span class="date-chip" id="adventureProgress">0/27</span></div><div class="form-grid"><label class="wide">Nova aventura<input id="adventureText" placeholder="Um lugar, uma experiência, uma ideia..."></label></div><button class="primary-btn" id="addAdventure">Adicionar aventura</button><div id="adventureList" class="stack-list"></div></article>
+      </section>
+
+      <section class="page" id="page-career">
+        <div class="page-heading"><p class="eyebrow">APRENDER · CRESCER · AVANÇAR</p><h1>Career & Learning <span>✎</span></h1><p>Pequenos passos para o teu próximo capítulo profissional.</p></div>
+        <article class="panel"><div class="form-grid"><label>O que estou a aprender?<input id="learnTitle" placeholder="Ex.: vocabulário de qualidade"></label><label>Área<select id="learnArea"><option>Holandês</option><option>Vleeswaren / produção</option><option>Qualidade alimentar</option><option>OR</option><option>Competências pessoais</option><option>Outra</option></select></label><label>Horas dedicadas<input type="number" min="0" step=".5" id="learnHours" placeholder="1.5"></label><label class="wide">Notas<textarea id="learnNotes" rows="2" placeholder="O que aprendi? Próximo passo?"></textarea></label></div><button class="primary-btn" id="addLearning">Registar aprendizagem</button><div id="learningList" class="stack-list"></div></article>
+      </section>
+
+      <section class="page" id="page-gratitude">
+        <div class="page-heading"><p class="eyebrow">ENCONTRAR O BONITO NAS PEQUENAS COISAS</p><h1>Diário de gratidão <span>☼</span></h1><p>Nem todos os dias são perfeitos. Todos podem ter algo que merece ser guardado.</p></div>
+        <article class="panel"><label>Data<input type="date" id="gratitudeDate"></label><label>Hoje agradeço por...<textarea id="gratitudeText" rows="4" placeholder="Três coisas, grandes ou pequenas..."></textarea></label><button class="primary-btn" id="addGratitude">Guardar gratidão</button><div id="gratitudeList" class="stack-list"></div></article>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><p class="eyebrow">CONTROLO DOS TEUS REGISTOS</p><h1>Definições & dados <span>⚙</span></h1><p>Privacidade, cópias de segurança e sincronização.</p></div>
+        <article class="panel"><h2>Estado do armazenamento</h2><p id="storageStatus">A verificar...</p><div class="notice">Esta primeira versão guarda os dados neste dispositivo/navegador. Para sincronização privada entre telemóvel e tablet, ativa a ligação Supabase seguindo o guia incluído no projeto.</div><div class="button-row"><button class="primary-btn" id="exportData">Exportar cópia de segurança</button><label class="secondary-btn file-button">Importar cópia<input type="file" id="importData" accept="application/json"></label></div><button class="danger-btn" id="clearData">Apagar todos os dados deste dispositivo</button></article>
+        <article class="panel"><h2>Conta privada e sincronização</h2>
+          <p>Configura uma vez a ligação ao teu projeto Supabase. A URL e a chave publicável ficam guardadas apenas neste navegador.</p>
+          <label>Project URL<input id="sbUrl" type="url" placeholder="https://....supabase.co" autocomplete="url"></label>
+          <label>Publishable key<input id="sbKey" type="password" placeholder="sb_publishable_..." autocomplete="off"></label>
+          <div class="button-row"><button class="primary-btn" id="saveConfig">Guardar ligação</button><button class="secondary-btn" id="testConfig">Testar ligação</button></div>
+          <p id="cloudStatus" class="save-hint" aria-live="polite">Ainda não configurado.</p>
+          <div class="divider"></div>
+          <h3>Iniciar sessão</h3>
+          <label>Email<input id="authEmail" type="email" autocomplete="email" placeholder="O teu email"></label>
+          <label>Palavra-passe<input id="authPassword" type="password" autocomplete="current-password" placeholder="Pelo menos 8 caracteres"></label>
+          <div class="button-row"><button class="primary-btn" id="signUp">Criar conta</button><button class="secondary-btn" id="signIn">Entrar</button><button class="secondary-btn" id="signOut">Sair</button></div>
+          <p id="authStatus" class="save-hint" aria-live="polite">Sem sessão iniciada.</p>
+          <p class="notice">A sincronização só funciona depois de criares a tabela e as políticas de segurança indicadas no ficheiro SUPABASE_SETUP.sql. Nunca uses a chave secret/service_role nesta aplicação.</p>
+        </article>
+        <section>
+
+      <footer>CARINA 2027 · <span>Progress, not perfection.</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+  <script src="cloud.js"></script>
+</body>
+</html>

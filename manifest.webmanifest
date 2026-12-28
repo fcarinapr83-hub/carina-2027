@@ -1,0 +1,17 @@
+{
+  "name": "CARINA 2027 — My Year, My Journey",
+  "short_name": "CARINA 2027",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf8fb",
+  "theme_color": "#563477",
+  "description": "O teu planner pessoal para 2027",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
